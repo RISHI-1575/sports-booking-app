@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff; /* Light sky blue background */
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Header Styling */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Shadow to header */
+        }
+        header img {
+            width: 50px;
+            height: 50px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: black; /* Company name in black */
+        }
+        .cylinder-container {
+            padding: 10px 30px;
+            background-color: #87CEEB; /* Sky blue color */
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Adding shadow to the cylinder */
+        }
+        .cylinder-container a {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .cylinder-container a.account {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: white;
+            color: #87CEEB;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+        }
+
+        /* Main Content */
+        h1 {
+            text-align: center;
+            margin-top: 50px;
+            color: #004080;
+        }
+
+        /* Invoice Styling */
+        .invoice-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+        }
+        .invoice-box {
+            width: 600px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .invoice-header h2 {
+            margin: 0;
+            color: #004080;
+        }
+        .invoice-header h3 {
+            margin: 0;
+            color: #333;
+        }
+        .invoice-details {
+            width: 100%;
+            margin-top: 20px;
+            margin-bottom: 30px;
+        }
+        .invoice-details th, .invoice-details td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .invoice-details th {
+            background-color: #f7f7f7;
+            font-weight: bold;
+            color: #333;
+        }
+        .invoice-details td {
+            color: #555;
+        }
+        .total-row {
+            font-weight: bold;
+        }
+
+        /* Pay Button */
+        .pay-btn {
+            display: block;
+            background-color: #87CEEB;
+            color: white;
+            font-size: 18px;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="C:/Users/user/OneDrive/Desktop/internship/sports-booking-app/static/logo.PNG" alt="SportSync Logo">
+        <h1>SportSync</h1>
+        <div class="cylinder-container">
+            <a href="/home">Home</a>
+            <a href="/about">About Us</a>
+            <a href="/account" class="account">👤</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <h1>Invoice</h1>
+
+    <!-- Invoice Box -->
+    <div class="invoice-container">
+        <div class="invoice-box">
+            <!-- Invoice Header -->
+            <div class="invoice-header">
+                <h2>Invoice #12345</h2>
+                <h3>Date: 2024-09-17</h3>
+            </div>
+
+            <!-- Invoice Details Table -->
+            <table class="invoice-details" cellpadding="0" cellspacing="0">
+                <tr>
+                    <th>Description</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+                <tr>
+                    <td>1 Hour Coaching Session</td>
+                    <td>1</td>
+                    <td>$150</td>
+                    <td>$150</td>
+                </tr>
+                <tr>
+                    <td>Tax (30%)</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>$45</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3">Grand Total</td>
+                    <td>$195</td>
+                </tr>
+            </table>
+
+            <!-- Pay Button -->
+            <a href="/pay-now" class="pay-btn">Pay Now</a>
+        </div>
+    </div>
+
+</body>
+</html>

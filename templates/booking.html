@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Court</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script>
+        function updateCourts() {
+            const location = document.getElementById('location').value;
+            const courts = {
+                "Mumbai": [
+                    { name: "Court 1", area: "South Mumbai" },
+                    { name: "Court 2", area: "Andheri" },
+                    { name: "Court 3", area: "Bandra" }
+                ],
+                "Delhi": [
+                    { name: "Court 4", area: "Connaught Place" },
+                    { name: "Court 5", area: "Hauz Khas" },
+                    { name: "Court 6", area: "Dwarka" }
+                ],
+                "Bangalore": [
+                    { name: "Court 7", area: "Whitefield" },
+                    { name: "Court 8", area: "Koramangala" },
+                    { name: "Court 9", area: "Indiranagar" }
+                ]
+                // Add more locations and courts as needed
+            };
+
+            const courtContainer = document.getElementById('court-container');
+            courtContainer.innerHTML = ''; // Clear existing courts
+
+            if (courts[location]) {
+                courts[location].forEach((court, index) => {
+                    const courtBlock = document.createElement('div');
+                    courtBlock.className = 'court-block';
+                    
+                    const courtName = document.createElement('h3');
+                    courtName.textContent = court.name;
+
+                    const courtArea = document.createElement('p');
+                    courtArea.textContent = `Area: ${court.area}`;
+
+                    const selectInput = document.createElement('input');
+                    selectInput.type = 'radio';
+                    selectInput.name = 'court';
+                    selectInput.value = court.name;
+                    selectInput.id = `court${index}`;
+
+                    const selectLabel = document.createElement('label');
+                    selectLabel.htmlFor = `court${index}`;
+                    selectLabel.textContent = 'Select';
+                    
+                    courtBlock.appendChild(selectInput);
+                    courtBlock.appendChild(selectLabel);
+                    courtBlock.appendChild(courtName);
+                    courtBlock.appendChild(courtArea);
+                    
+                    courtContainer.appendChild(courtBlock);
+                });
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Book a Court</h1>
+        <form method="POST" action="/book">
+            <label for="sport">Sport:</label>
+            <select name="sport" id="sport" required>
+                <option value="Cricket">Cricket</option>
+                <option value="Badminton">Badminton</option>
+                <option value="Football">Football</option>
+            </select>
+            
+            <label for="location">Location:</label>
+            <select name="location" id="location" onchange="updateCourts()" required>
+                <option value="" disabled selected>Select a city</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Bangalore">Bangalore</option>
+                <!-- Add more cities as needed -->
+            </select>
+            
+            <div id="court-container" class="court-container">
+                <!-- Court blocks will be populated here -->
+            </div>
+            
+            <label for="time">Time:</label>
+            <select name="time" id="time" required>
+                <option value="" disabled selected>Select time</option>
+                <script>
+                    for (let hour = 0; hour < 24; hour++) {
+                        const formattedHour = hour < 10 ? '0' + hour : hour;
+                        const option = document.createElement('option');
+                        option.value = formattedHour + ':00';
+                        option.textContent = formattedHour + ':00';
+                        document.getElementById('time').appendChild(option);
+                    }
+                </script>
+            </select>
+            
+            <button type="submit">Book</button>
+        </form>
+    </div>
+</body>
+</html>
